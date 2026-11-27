@@ -32,7 +32,7 @@ An India-based agency selling engineering substance rather than agency fluff: mo
 
 - Static Astro site (SSG), React islands, Tailwind CSS 4, MDX content collections (blog, portfolio, authors), RSS, sitemap, Umami analytics.
 - Contact/lead capture via contact form and booking link; MCP server runs on Cloudflare Pages Functions.
-- Deploys via Vercel (`vercel.json`) and a static Docker image (`Dockerfile.static`); dev server `npm run dev` on port 4321.
+- Deploys via Vercel (`vercel.json`); dev server `npm run dev` on port 4321.
 - Keep all machine-readable endpoints (`/openapi.json`, `llms.txt`, MCP server card, sandbox key provisioning) working; they are not to be removed or hidden.
 - Explicitly undecided: no confirmed preferred engagement-tier pricing, no confirmed brand voice guide, no dark-mode commitment (roadmap item, not a decision).
 
