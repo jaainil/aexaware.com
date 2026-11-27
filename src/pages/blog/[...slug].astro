@@ -22,7 +22,11 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content, headings, remarkPluginFrontmatter } = await render(post);
+const { Content, headings } = await render(post);
+
+// Astro 7's default Markdown processor skips remark plugins, so compute reading time from the raw body.
+const wordCount = post.body?.trim().split(/\s+/).length ?? 0;
+const minutesRead = Math.max(1, Math.ceil(wordCount / 250));
 
 // Resolve author data from slug
 const authors = await getCollection("authors");
@@ -158,9 +162,7 @@ const siteUrl = Astro.site || "https://aexaware.com";
         "@type": "SpeakableSpecification",
         cssSelector: ["article h1", "article [data-description]", "article .prose h2"],
       },
-      wordCount: remarkPluginFrontmatter.minutesRead
-        ? parseInt(remarkPluginFrontmatter.minutesRead) * 250
-        : undefined,
+      wordCount,
     }}
   />
   <Schema
@@ -246,7 +248,7 @@ const siteUrl = Astro.site || "https://aexaware.com";
             </div>
             <div class="flex items-center gap-2">
               <Clock className="size-4" />
-              {remarkPluginFrontmatter.minutesRead}
+              {minutesRead} min read
             </div>
           </div>
         </div>

@@ -11,9 +11,6 @@ import umami from "@yeskunall/astro-umami";
 import pageMarkdown from "@nuasite/llm-enhancements";
 import writenex from "@imjp/writenex-astro";
 
-// Reading time integration (must come before mdx)
-import readingTime from "astro-reading-time";
-
 // https://astro.build/config
 export default defineConfig({
   site: "https://aexaware.com",
@@ -41,8 +38,6 @@ export default defineConfig({
 
   integrations: [
     react(),
-    // Reading time must come before mdx
-    readingTime(),
     mdx({
       optimize: true,
     }),

@@ -30,7 +30,6 @@
     "@yeskunall/astro-umami": "^0.0.9",
     "astro": "7.3.3",
     "astro-mermaid": "^2.1.0",
-    "astro-reading-time": "^0.1.17",
     "astro-robots-txt": "^1.0.0",
     "astro-seo": "^1.2.0",
     "astro-seo-schema": "^7.0.0",
