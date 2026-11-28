@@ -26,7 +26,7 @@
         "role": "neutral",
         "displayName": "Graphite Ink",
         "canonical": "oklch(0.145 0 0)",
-        "tonalRamp": ["oklch(0.145 0 0)", "oklch(0.25 0 0)", "oklch(0.37 0 0)", "oklch(0.45 0 0)", "oklch(0.556 0 0)", "oklch(0.65 0 0)", "oklch(0.8 0 0)", "oklch(0.92 0 0)"]
+        "tonalRamp": ["oklch(0.145 0 0)", "oklch(0.25 0 0)", "oklch(0.37 0 0)", "oklch(0.45 0 0)", "oklch(0.535 0 0)", "oklch(0.65 0 0)", "oklch(0.8 0 0)", "oklch(0.92 0 0)"]
       },
       "navy-ink": {
         "role": "neutral",
@@ -49,8 +49,8 @@
       "smoke": {
         "role": "muted-foreground",
         "displayName": "Smoke",
-        "canonical": "oklch(0.556 0 0)",
-        "tonalRamp": ["oklch(0.145 0 0)", "oklch(0.25 0 0)", "oklch(0.37 0 0)", "oklch(0.45 0 0)", "oklch(0.556 0 0)", "oklch(0.65 0 0)", "oklch(0.8 0 0)", "oklch(0.92 0 0)"]
+        "canonical": "oklch(0.535 0 0)",
+        "tonalRamp": ["oklch(0.145 0 0)", "oklch(0.25 0 0)", "oklch(0.37 0 0)", "oklch(0.45 0 0)", "oklch(0.535 0 0)", "oklch(0.65 0 0)", "oklch(0.8 0 0)", "oklch(0.92 0 0)"]
       },
       "electric-cobalt-deep": {
         "role": "primary-dark",
