@@ -249,7 +249,7 @@ print(response.${selectedEndpoint.id === "llms" ? "text" : "json()"})`;
       {/* 2. Interactive Sandbox Runner */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Column: Endpoint Selector & Request Inspector */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="min-w-0 lg:col-span-5 space-y-6">
           <div className="bg-card/60 backdrop-blur-xs border border-border/50 rounded-card-lg p-6 space-y-4">
             <h4 className="font-heading font-bold text-lg text-foreground border-b border-border/40 pb-3 flex items-center justify-between">
               <span>1. Choose Endpoint</span>
@@ -275,7 +275,7 @@ print(response.${selectedEndpoint.id === "llms" ? "text" : "json()"})`;
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
                         <span
-                          className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md ${
+                          className={`text-sm font-mono font-bold px-2 py-0.5 rounded-md ${
                             ep.method === "POST"
                               ? "bg-warning/15 text-warning"
                               : "bg-primary/15 text-primary"
@@ -367,7 +367,7 @@ print(response.${selectedEndpoint.id === "llms" ? "text" : "json()"})`;
         </div>
 
         {/* Right Column: Live Sandbox Execution Console */}
-        <div className="lg:col-span-7 bg-card/60 backdrop-blur-xs border border-border/50 rounded-card-lg p-6 flex flex-col justify-between shadow-xl">
+        <div className="min-w-0 lg:col-span-7 bg-card/60 backdrop-blur-xs border border-border/50 rounded-card-lg p-6 flex flex-col justify-between shadow-xl">
           <div>
             {/* Top Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/40 pb-4 mb-4">
@@ -396,7 +396,7 @@ print(response.${selectedEndpoint.id === "llms" ? "text" : "json()"})`;
             </div>
 
             {/* Response Meta Header */}
-            <div className="flex items-center justify-between text-xs font-mono text-muted-foreground mb-3 px-1">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs font-mono text-muted-foreground mb-3 px-1">
               <div className="flex items-center gap-3">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-success animate-pulse"></span>
@@ -406,7 +406,7 @@ print(response.${selectedEndpoint.id === "llms" ? "text" : "json()"})`;
                   Latency: <strong className="text-foreground">{latency}ms</strong>
                 </span>
               </div>
-              <span className="text-[11px] text-primary font-sans font-semibold uppercase">
+              <span className="text-sm text-primary font-sans font-semibold uppercase">
                 Sandbox Live Simulation
               </span>
             </div>

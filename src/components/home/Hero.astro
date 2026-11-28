@@ -40,9 +40,11 @@ const words = ["Digital Futures", "Killer Apps", "E-Commerce", "AI Systems"];
         class="font-heading font-bold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tighter leading-none lg:leading-[0.9] mb-8 select-none text-balance"
       >
         <span class="block text-foreground">We Build</span>
-        <span class="text-primary block h-[1.3em] pb-2">
+        <span class="hero-keyword text-primary block min-h-[1.3em] pb-2">
           <span class="sr-only">Digital Futures, Web Apps, E-Commerce & AI Systems</span>
+          <span class="hero-keyword-static" aria-hidden="true">{words[0]}</span>
           <Typewriter
+            aria-hidden="true"
             messages={words}
             writeSpeed={80}
             deleteSpeed={50}
@@ -54,10 +56,10 @@ const words = ["Digital Futures", "Killer Apps", "E-Commerce", "AI Systems"];
 
       {/* Subheadline */}
       <p
-        class="max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed font-medium px-4 mb-10 text-pretty"
+        class="max-w-prose mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed font-medium px-4 mb-10 text-pretty"
       >
         We design and build the web platforms, mobile apps, and AI systems
-        your business runs on.
+        your business runs on.{" "}
         <span class="text-foreground font-semibold"
           >Fast. Scalable. Beautiful.</span
         >
@@ -90,9 +92,25 @@ const words = ["Digital Futures", "Killer Apps", "E-Commerce", "AI Systems"];
       </div>
 
       {/* Trusted By */}
-      <div class="w-full pt-10 lg:pt-20 opacity-80">
-        <TrustedBy minimal={true} />
+      <div class="w-full pt-10 lg:pt-20">
+        <TrustedBy />
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .hero-keyword astro-typewriter {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-keyword astro-typewriter:defined {
+      display: inline;
+    }
+
+    .hero-keyword:has(astro-typewriter:defined) .hero-keyword-static {
+      display: none;
+    }
+  }
+</style>

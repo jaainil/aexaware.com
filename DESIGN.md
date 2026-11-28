@@ -144,8 +144,11 @@ A paper-and-ink engineering palette: cool near-whites, two inks, one electric bl
 - **Display** (700, up to ~6rem, line-height 0.9, tracking -0.05em): Hero headlines only. Multi-line, one line often carrying the cobalt keyword.
 - **Headline** (700, 1.875–2.25rem, line-height 1.2): Section titles. Nearly always paired with a single cobalt-accented word.
 - **Title** (600, 1.5–1.875rem, line-height 1.3): Card titles, feature titles.
+- **Subheading** (600): Nested headings use the shared Tailwind steps. `h4` uses `text-xl` (1.25rem) and `text-2xl` (1.5rem) from 768px; `h5` uses `text-lg` (1.125rem).
 - **Body** (400–500, 1rem, line-height 1.625, `text-pretty`): Plus Jakarta Sans in Smoke. Measure stays comfortably inside `max-w-2xl`/prose containers.
-- **Label** (600, 0.875rem, tracking 0.05em, uppercase): Eyebrows, badges, nav links, metadata.
+- **Label** (600, 0.875rem, `text-sm`): Dock controls, badges, nav links, and metadata. Use uppercase tracking for eyebrows, not sentence-case controls.
+
+The homepage hero keeps its opening keyword visible when scripting is unavailable or reduced motion is requested. Its supporting copy uses the prose measure; the proof-strip label keeps full Smoke contrast.
 
 ### Named Rules
 **The Cobalt Keyword Rule.** One emphasized phrase per heading, set in Electric Cobalt — "Services Beyond *Expectation*.", "Let's Build Something *Extraordinary*." Never two accents in one heading; the accent is punctuation, not confetti.
