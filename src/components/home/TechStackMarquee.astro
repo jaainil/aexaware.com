@@ -23,100 +23,131 @@ const row2 = [
 ];
 ---
 
-<section
-  class="py-20 border-y border-border/40 bg-secondary/5 overflow-hidden relative"
->
-  <div class="container-normal mb-12 text-center relative z-10">
-    <p
-      class="text-sm font-medium text-muted-foreground uppercase tracking-widest"
-    >
+<tech-stack-marquee id="tech-stack" class="block border-y border-border/40 bg-secondary/5 py-12 md:py-16">
+  <div class="container-normal mb-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center">
+    <p class="text-sm font-medium uppercase tracking-widest text-muted-foreground">
       Powered by Modern Tech Stack
     </p>
+    <label class="motion-control min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border px-4 text-sm font-medium text-foreground focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2">
+      <input id="pause-tech-stack" type="checkbox" class="size-4 accent-primary" />
+      Pause animation
+    </label>
   </div>
 
-  <div class="flex flex-col gap-10 relative z-10">
-    {/* Row 1: Left Scroll */}
-    <div
-      class="relative flex overflow-hidden mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] py-4"
-    >
-      <div class="flex animate-marquee gap-6 min-w-full items-center">
-        {
-          [...row1, ...row1, ...row1, ...row1].map((tech) => (
-            <div class="flex items-center gap-3 px-6 py-3 rounded-full bg-secondary/30 border border-border/50 backdrop-blur-xs transition-all duration-300 hover:border-primary/30 hover:bg-secondary/50 hover:scale-105 cursor-default grayscale hover:grayscale-0 group/item shrink-0">
-              <img
-                src={tech.icon}
-                alt={tech.name}
-                width="24"
-                height="24"
-                class:list={["h-6 w-6 dark:brightness-[1.5] transition-all duration-300 shrink-0", "invertDark" in tech && tech.invertDark ? "dark:invert" : ""]}
-                loading="lazy"
-              />
-              <span class="text-sm font-semibold text-muted-foreground group-hover/item:text-foreground transition-colors whitespace-nowrap pt-0.5">
-                {tech.name}
-              </span>
-            </div>
-          ))
-        }
+  <div class="grid gap-3">
+    {[row1, row2].map((row) => (
+      <div class="marquee-window">
+        <div class="marquee-track">
+          {[false, true].map((duplicate) => (
+            <ul class:list={["marquee-list", { "marquee-copy": duplicate }]} aria-hidden={duplicate ? "true" : undefined} role="list">
+              {row.map((tech) => (
+                <li class="flex shrink-0 items-center gap-2 rounded-full border border-border/70 bg-secondary/30 px-4 py-2 text-sm font-semibold text-muted-foreground md:px-5">
+                  <img
+                    src={tech.icon}
+                    alt=""
+                    width="24"
+                    height="24"
+                    class:list={["size-6 shrink-0 grayscale dark:brightness-[1.5]", "invertDark" in tech && tech.invertDark && "dark:invert"]}
+                    loading="lazy"
+                  />
+                  {tech.name}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
-    </div>
-
-    {/* Row 2: Right Scroll */}
-    <div
-      class="relative flex overflow-hidden mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] py-4"
-    >
-      <div class="flex animate-marquee-reverse gap-6 min-w-full items-center">
-        {
-          [...row2, ...row2, ...row2, ...row2].map((tech) => (
-            <div class="flex items-center gap-3 px-6 py-3 rounded-full bg-secondary/30 border border-border/50 backdrop-blur-xs transition-all duration-300 hover:border-primary/30 hover:bg-secondary/50 hover:scale-105 cursor-default grayscale hover:grayscale-0 group/item shrink-0">
-              <img
-                src={tech.icon}
-                alt={tech.name}
-                width="24"
-                height="24"
-                class="h-6 w-6 dark:brightness-[1.5] transition-all duration-300 shrink-0"
-                loading="lazy"
-              />
-              <span class="text-sm font-semibold text-muted-foreground group-hover/item:text-foreground transition-colors whitespace-nowrap pt-0.5">
-                {tech.name}
-              </span>
-            </div>
-          ))
-        }
-      </div>
-    </div>
+    ))}
   </div>
-</section>
+</tech-stack-marquee>
+
+<script>
+  class TechStackMarquee extends HTMLElement {
+    private observer?: IntersectionObserver;
+    private visible = false;
+
+    private updatePlayback = () => {
+      this.toggleAttribute("data-playing", this.visible && !document.hidden);
+    };
+
+    connectedCallback() {
+      if (!("IntersectionObserver" in window)) return;
+      this.setAttribute("data-ready", "");
+      this.observer = new IntersectionObserver(([entry]) => {
+        this.visible = entry.intersectionRatio >= 0.01;
+        this.updatePlayback();
+      }, { threshold: 0.01 });
+      this.observer.observe(this);
+      document.addEventListener("visibilitychange", this.updatePlayback);
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      document.removeEventListener("visibilitychange", this.updatePlayback);
+      this.visible = false;
+      this.removeAttribute("data-playing");
+    }
+  }
+
+  customElements.define("tech-stack-marquee", TechStackMarquee);
+</script>
 
 <style>
-  .animate-marquee {
-    animation: marquee 50s linear infinite;
+  .motion-control {
+    display: none;
   }
 
-  .animate-marquee-reverse {
-    animation: marquee-display 50s linear infinite reverse;
+  .marquee-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    padding-inline: 1rem;
   }
 
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
+  .marquee-copy {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-ready] .motion-control {
+      display: inline-flex;
     }
-    to {
-      transform: translateX(-50%);
+
+    [data-ready] .marquee-window {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+
+    [data-ready] .marquee-track {
+      display: flex;
+      inline-size: max-content;
+      animation: marquee-shift 50s linear infinite paused;
+    }
+
+    [data-ready] .marquee-window:nth-child(2) .marquee-track {
+      animation-direction: reverse;
+    }
+
+    [data-ready] .marquee-list {
+      flex: none;
+      flex-wrap: nowrap;
+      justify-content: space-around;
+      gap: 1rem;
+      min-inline-size: 100vw;
+      padding-inline: 0.5rem;
+    }
+
+    [data-ready] .marquee-copy {
+      display: flex;
+    }
+
+    [data-playing]:not(:has(input:checked)) .marquee-track {
+      animation-play-state: running;
     }
   }
 
-  @keyframes marquee-display {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  /* Pause on hover */
-  .animate-marquee:hover,
-  .animate-marquee-reverse:hover {
-    animation-play-state: paused;
+  @keyframes marquee-shift {
+    to { transform: translateX(-50%); }
   }
 </style>
