@@ -1,25 +1,23 @@
 ---
+import techStackIcons from "@/assets/tech-stack.svg?url";
+
 const row1 = [
-  { name: "React", icon: "https://cdn.simpleicons.org/react/61DAFB" },
-  { name: "Astro", icon: "https://cdn.simpleicons.org/astro/BC52EE" },
-  // Black icon vanishes on dark surfaces once a dark theme ships; invert it there
-  { name: "Next.js", icon: "https://cdn.simpleicons.org/nextdotjs/000000", invertDark: true },
-  { name: "TypeScript", icon: "https://cdn.simpleicons.org/typescript/3178C6" },
-  {
-    name: "Tailwind CSS",
-    icon: "https://cdn.simpleicons.org/tailwindcss/06B6D4",
-  },
-  { name: "Figma", icon: "https://cdn.simpleicons.org/figma/F24E1E" },
+  { name: "React", icon: "react" },
+  { name: "Astro", icon: "astro" },
+  { name: "Next.js", icon: "nextdotjs", invertDark: true },
+  { name: "TypeScript", icon: "typescript" },
+  { name: "Tailwind CSS", icon: "tailwindcss" },
+  { name: "Figma", icon: "figma" },
 ];
 
 const row2 = [
-  { name: "Node.js", icon: "https://cdn.simpleicons.org/nodedotjs/339933" },
-  { name: "Python", icon: "https://cdn.simpleicons.org/python/3776AB" },
-  { name: "PostgreSQL", icon: "https://cdn.simpleicons.org/postgresql/4169E1" },
-  { name: "Docker", icon: "https://cdn.simpleicons.org/docker/2496ED" },
-  { name: "Redis", icon: "https://cdn.simpleicons.org/redis/FF4438" },
-  { name: "GraphQL", icon: "https://cdn.simpleicons.org/graphql/E10098" },
-  { name: "MongoDB", icon: "https://cdn.simpleicons.org/mongodb/47A248" },
+  { name: "Node.js", icon: "nodedotjs" },
+  { name: "Python", icon: "python" },
+  { name: "PostgreSQL", icon: "postgresql" },
+  { name: "Docker", icon: "docker" },
+  { name: "Redis", icon: "redis" },
+  { name: "GraphQL", icon: "graphql" },
+  { name: "MongoDB", icon: "mongodb" },
 ];
 ---
 
@@ -42,14 +40,15 @@ const row2 = [
             <ul class:list={["marquee-list", { "marquee-copy": duplicate }]} aria-hidden={duplicate ? "true" : undefined} role="list">
               {row.map((tech) => (
                 <li class="flex shrink-0 items-center gap-2 rounded-full border border-border/70 bg-secondary/30 px-4 py-2 text-sm font-semibold text-muted-foreground md:px-5">
-                  <img
-                    src={tech.icon}
-                    alt=""
+                  <svg
+                    aria-hidden="true"
                     width="24"
                     height="24"
+                    viewBox="0 0 24 24"
                     class:list={["size-6 shrink-0 grayscale dark:brightness-[1.5]", "invertDark" in tech && tech.invertDark && "dark:invert"]}
-                    loading="lazy"
-                  />
+                  >
+                    <use href={`${techStackIcons}#${tech.icon}`} />
+                  </svg>
                   {tech.name}
                 </li>
               ))}

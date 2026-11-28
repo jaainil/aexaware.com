@@ -120,7 +120,7 @@ npm run preview
 A quick reference to key files and directories:
 
 -   **`src/pages/index.astro`**: The main landing page.
--   **`src/components/home/TechStackMarquee.astro`**: The technology rows pause on request and offscreen. Reduced motion and no JavaScript show the full technology list without scrolling.
+-   **`src/components/home/TechStackMarquee.astro`**: The technology rows pause on request and offscreen. Reduced motion and no JavaScript show the full list without scrolling. Both rows share one same-origin icon sprite.
 -   **`src/layouts/Layout.astro`**: The base layout wrapper (contains `<head>`, metadata, etc.).
 -   **`src/components/global/Navbar.astro`**: The desktop Services disclosure supports click, Enter, and Space. Tab reaches category buttons, activating a category focuses its first link, and Escape returns focus to Services.
 -   **`src/components/Footer.astro`**: The site footer.

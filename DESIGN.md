@@ -120,7 +120,7 @@ A paper-and-ink engineering palette: cool near-whites, two inks, one electric bl
 - **Smoke** (oklch(0.556 0 0)): Body copy and secondary text — gray, recessive, never competing with ink.
 - **Mist** (oklch(0.967 0.001 286.375)): Secondary surfaces and input fills (used at 50% opacity in fields).
 - **Hairline** (oklch(0.922 0 0)): Borders, dividers, input strokes. Often used at 40% opacity on cards.
-- **Midnight** (oklch(0.145 0 0)) / **Midnight Card** (oklch(0.205 0 0)): The defined dark-mode background pair. A dark theme is tokenized in CSS but no toggle ships; treat dark as prepared, not active.
+- **Midnight** (oklch(0.145 0 0)) / **Midnight Card** (oklch(0.205 0 0)): The prepared dark-mode background pair. The root `.dark` class overrides the shared semantic tokens. No toggle ships, so light remains the only public theme.
 
 ### Semantic (status only — never decorative accents)
 - **Alarm Red** (oklch(0.58 0.22 27)): destructive actions and errors.
