@@ -360,7 +360,10 @@ React, Next.js, Astro, Node.js, Python, PHP, Laravel, TypeScript, Tailwind CSS, 
     // Analytics & SEO
     // Note: Ensure Lighthouse only runs in the environments you want (e.g. not every local dev save)
     // lighthouse(),
-    umami({ id: "7401816d-713e-4916-960b-d314f2b36d3d" }),
+    umami({
+      id: "a9e70ed4-98b1-417e-be86-be74349158ae",
+      endpointUrl: "https://umami.altctrlreturn.com",
+    }),
 
     sitemap({
       changefreq: "weekly",
