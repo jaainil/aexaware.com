@@ -55,15 +55,13 @@ const PORTFOLIO = [
     liveUrl: "https://adferti.com/"
   },
   {
-    name: "Shravonix",
-    slug: "shravonix",
-    industry: "Media / Publishing",
-    description: "Custom Ghost CMS 6.8 theme with React frontend, Node.js/Express backend, Cloudflare CDN, Giscus comments, and real-user monitoring.",
-    techStack: ["Ghost CMS 6.8", "React", "Node.js", "Express", "Cloudflare CDN"],
-    deliveryWeeks: 4,
-    highlights: ["Custom Ghost theme", "Giscus comment system", "Real-user monitoring (RUM)"],
-    url: "https://aexaware.com/portfolio/shravonix",
-    liveUrl: "https://shravonix.com/"
+    name: "S V Engineering",
+    slug: "sv-engineering",
+    industry: "Industrial Engineering",
+    description: "Static website for industrial engineering services, completed work, and quote requests.",
+    techStack: ["HTML", "CSS", "JavaScript"],
+    highlights: ["Detailed service pages", "Project gallery", "Direct email and phone links"],
+    url: "https://aexaware.com/portfolio/sv-engineering"
   },
   {
     name: "Bharat Krushi Bio Fertilizer",

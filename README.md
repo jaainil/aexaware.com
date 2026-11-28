@@ -56,7 +56,7 @@ Follow these steps to get a local copy up and running.
 
 ### Prerequisites
 
--   **Node.js**: v18.14.1 or higher.
+-   **Node.js**: Node 24 LTS. If you use nvm, run `nvm install` and `nvm use` from the repository root. Bun runs the package script, but Astro still launches through `node` on your `PATH`.
 -   **Package Manager**: `npm`, `yarn`, or `bun`.
 
 ### Installation
@@ -77,6 +77,8 @@ Follow these steps to get a local copy up and running.
 3.  **Start Development Server**
     ```bash
     npm run dev
+    # or
+    bun run dev
     ```
     Visit `http://localhost:4321` to see the site.
 

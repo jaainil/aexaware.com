@@ -120,8 +120,9 @@ export function cmdPortfolio(args) {
   for (const p of results) {
     console.log(`  ${magenta('◆')} ${bold(p.name)}  ${dim(`(${p.industry})`)}`);
     console.log(`    ${dim('Stack:')}    ${p.tech}`);
-    console.log(`    ${dim('Delivery:')} ${green(p.weeks + ' weeks')}`);
-    console.log(`    ${dim('Live:')}     ${cyan(p.live)}`);
+    if (p.weeks) console.log(`    ${dim('Delivery:')} ${green(p.weeks + ' weeks')}`);
+    if (p.live) console.log(`    ${dim('Live:')}     ${cyan(p.live)}`);
+    if (p.url) console.log(`    ${dim('Case study:')} ${cyan(p.url)}`);
     line();
   }
 

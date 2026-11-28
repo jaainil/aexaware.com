@@ -130,8 +130,8 @@ A high-performance, cloud-native website built with React, Tailwind CSS, shadcn/
 ### [ADFerti – Corporate Website & WooCommerce E-Commerce](https://aexaware.com/portfolio/adferti)
 WordPress 6.9 + WooCommerce e-commerce platform for an agriculture/fertilizer brand. Includes Elementor layouts, RankMath SEO, and Hostinger CDN. Delivered in 4 weeks. Live: https://adferti.com/
 
-### [Shravonix – Custom Ghost CMS Website](https://aexaware.com/portfolio/shravonix)
-Custom Ghost CMS 6.8 theme with React frontend, Node.js/Express backend, Cloudflare CDN, Giscus comments, and real-user monitoring. Delivered in 4 weeks. Live: https://shravonix.com/
+### [S V Engineering: Static Website](https://aexaware.com/portfolio/sv-engineering)
+Static HTML, CSS, and JavaScript website with service pages, a project gallery, articles, and direct email and phone links for quote requests.
 
 ### [Bharat Krushi Bio Fertilizer – Corporate & E-Commerce](https://aexaware.com/portfolio/bharat-krushi)
 WordPress + WooCommerce platform with LiteSpeed server, Yoast SEO, and responsive Elementor layouts. Delivered in 4 weeks for agriculture industry. Live: https://bharatkrushibiofertilizer.com/
@@ -278,11 +278,10 @@ Client: ADFerti | Industry: Agriculture / Fertilizers
 Description: WordPress 6.9 + WooCommerce e-commerce platform with Elementor, RankMath SEO, Hostinger CDN. Delivered in 4 weeks.
 Live Site: https://adferti.com/
 
-### Shravonix – Custom Ghost CMS Website
-URL: https://aexaware.com/portfolio/shravonix
-Client: Shravonix | Industry: Technology / Content Publishing
-Description: Custom Ghost CMS 6.8 theme with React, Node.js, Cloudflare CDN, Giscus comments, real-user monitoring. Delivered in 4 weeks.
-Live Site: https://shravonix.com/
+### S V Engineering: Static Website
+URL: https://aexaware.com/portfolio/sv-engineering
+Client: S V Engineering | Industry: Industrial Engineering
+Description: Static HTML, CSS, and JavaScript website with detailed service pages, a project gallery, articles, and direct contact links.
 
 ### Bharat Krushi Bio Fertilizer – Corporate & E-Commerce Site
 URL: https://aexaware.com/portfolio/bharat-krushi

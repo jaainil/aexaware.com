@@ -25,7 +25,7 @@ An India-based agency selling engineering substance rather than agency fluff: mo
 
 - Solo/studio operation (author of record: Jainil Prajapati); office in Sevasi, Vadodara.
 - Sales loop: blog/service pages → contact form, `info@aexaware.com`, `+91 81407 34392`, `cal.com/aexaware-infotech`.
-- Delivered work skews to agriculture-sector WooCommerce builds (AdFerti, Bharat Krushi, JK Fertilizers) plus modern React sites (Qreius, Shravonix) — see `src/content/portfolio/`.
+- Delivered work includes agriculture-sector WooCommerce builds (AdFerti, Bharat Krushi, JK Fertilizers), a React website (Qreius), and a static industrial services site (S V Engineering). See `src/content/portfolio/`.
 - Engagement models include extended team and white-label for other agencies/resellers.
 
 ## Capabilities and Constraints

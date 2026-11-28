@@ -22,7 +22,7 @@ export const SERVICES = [
 export const PORTFOLIO = [
   { name: 'Qreius',                       industry: 'Technology',       tech: 'React, Tailwind, Cloudflare, Vercel',          weeks: 3, live: 'https://qreius.com/' },
   { name: 'ADFerti',                      industry: 'Agriculture / E-Commerce', tech: 'WordPress, WooCommerce, Elementor',     weeks: 4, live: 'https://adferti.com/' },
-  { name: 'Shravonix',                    industry: 'Media / Publishing', tech: 'Ghost CMS, React, Node.js, Cloudflare',      weeks: 4, live: 'https://shravonix.com/' },
+  { name: 'S V Engineering', industry: 'Industrial Engineering', tech: 'HTML, CSS, JavaScript', url: 'https://aexaware.com/portfolio/sv-engineering' },
   { name: 'Bharat Krushi Bio Fertilizer', industry: 'Agriculture / E-Commerce', tech: 'WordPress, WooCommerce, LiteSpeed',     weeks: 4, live: 'https://bharatkrushibiofertilizer.com/' },
   { name: 'JK Fertilizers',              industry: 'Agriculture / Multilingual', tech: 'WordPress, WooCommerce, GTranslate',  weeks: 5, live: 'https://jkfertilizers.com/' },
 ];
