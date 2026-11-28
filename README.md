@@ -121,8 +121,9 @@ A quick reference to key files and directories:
 
 -   **`src/pages/index.astro`**: The main landing page.
 -   **`src/layouts/Layout.astro`**: The base layout wrapper (contains `<head>`, metadata, etc.).
--   **`src/components/Navbar.astro`**: The main navigation bar.
+-   **`src/components/global/Navbar.astro`**: The desktop Services disclosure supports click, Enter, and Space. Tab reaches category buttons, activating a category focuses its first link, and Escape returns focus to Services.
 -   **`src/components/Footer.astro`**: The site footer.
+-   **`src/components/contact/ContactForm.astro`**: The contact form announces sending, focuses the result, and keeps the draft on failure. The HTML form action remains available without JavaScript.
 -   **`src/content/config.ts`**: Configuration for Astro Content Collections (e.g., Blog schema).
 -   **`astro.config.mjs`**: Configures integrations like React, Tailwind, Sitemap, and Umami.
 -   **`tailwind.config.ts`**: Defines the design system (colors, fonts, animations).
