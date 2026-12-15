@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-08-28T00:00:00Z",
+  "generatedAt": "2026-12-15T09:48:00Z",
   "title": "Design System: Aexaware",
   "extensions": {
     "colorMeta": {
@@ -80,9 +80,10 @@
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "Hero headlines only; multi-line, one cobalt keyword." },
       "headline": { "displayName": "Headline", "purpose": "Section titles, paired with a single cobalt-accented word." },
-      "title": { "displayName": "Title", "purpose": "Card and feature titles." },
-      "body": { "displayName": "Body", "purpose": "Paragraphs in Smoke, measured containers, text-pretty." },
-      "label": { "displayName": "Label", "purpose": "Eyebrows, badges, nav links, metadata; uppercase." }
+      "title": { "displayName": "Title", "purpose": "Card titles and feature titles." },
+      "subheading": { "displayName": "Subheading", "purpose": "Nested headings using shared Tailwind steps (h4 1.25rem–1.5rem, h5 1.125rem)." },
+      "body": { "displayName": "Body", "purpose": "Plus Jakarta Sans in Smoke inside measured containers with text-pretty." },
+      "label": { "displayName": "Label", "purpose": "Dock controls, badges, nav links, and metadata; uppercase tracking for eyebrows only, not sentence-case controls." }
     },
     "shadows": [
       { "name": "intent", "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)", "purpose": "Default button hover lift only." },
