@@ -14,6 +14,7 @@ import umami from "@yeskunall/astro-umami";
 import pageMarkdown from "@nuasite/llm-enhancements";
 import writenex from "@imjp/writenex-astro";
 import { cornerDomeSvg, homeDomeSvg } from "./src/lib/og/domeSvg";
+import { takumiDevOg } from "./src/lib/og/devMiddleware";
 import { renderAexawareOg } from "./src/lib/og/renderOg";
 
 const spaceGroteskLatin = fs.readFileSync(
@@ -27,6 +28,23 @@ const plusJakartaLatin = fs.readFileSync(
   ),
 );
 const aexawareLogoSvg = fs.readFileSync(new URL("./src/assets/logo 2.svg", import.meta.url));
+
+/** @type {import("astro-takumi").PartialIntegrationOptions} */
+const takumiOptions = {
+  width: 1200,
+  height: 630,
+  format: "png",
+  fonts: [
+    { name: "Space Grotesk", data: spaceGroteskLatin },
+    { name: "Plus Jakarta Sans", data: plusJakartaLatin },
+  ],
+  fontFamilies: ["Space Grotesk", "Plus Jakarta Sans"],
+  images: [
+    { src: "aexaware-logo", data: aexawareLogoSvg },
+    { src: "aexaware-dome-full", data: homeDomeSvg },
+    { src: "aexaware-dome-corner", data: cornerDomeSvg },
+  ],
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -668,21 +686,11 @@ React, Next.js, Astro, Node.js, Python, PHP, Laravel, TypeScript, Tailwind CSS, 
       ],
     }),
     astroTakumi({
-      options: {
-        width: 1200,
-        height: 630,
-        format: "png",
-        fonts: [
-          { name: "Space Grotesk", data: spaceGroteskLatin },
-          { name: "Plus Jakarta Sans", data: plusJakartaLatin },
-        ],
-        fontFamilies: ["Space Grotesk", "Plus Jakarta Sans"],
-        images: [
-          { src: "aexaware-logo", data: aexawareLogoSvg },
-          { src: "aexaware-dome-full", data: homeDomeSvg },
-          { src: "aexaware-dome-corner", data: cornerDomeSvg },
-        ],
-      },
+      options: takumiOptions,
+      render: renderAexawareOg,
+    }),
+    takumiDevOg({
+      options: takumiOptions,
       render: renderAexawareOg,
     }),
 

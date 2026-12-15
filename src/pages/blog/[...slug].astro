@@ -13,6 +13,7 @@ import CTA from "@/components/home/CTA.astro";
 import Prose from "@/components/blog/Prose.astro";
 import MobileBlogDock from "@/components/blog/MobileBlogDock.astro";
 import AuthorBio from "@/components/blog/AuthorBio.astro";
+import BlogOgImage from "@/components/blog/BlogOgImage.astro";
 
 export async function getStaticPaths() {
   const posts = await getWordPressPosts();
@@ -235,6 +236,17 @@ const ogImageUrl = getImagePath({ url: Astro.url, site: Astro.site ?? new URL("h
     </section>
 
     <div class="container-normal pb-32 lg:pb-24">
+      {/* Generated OG Cover Image */}
+      <div class="max-w-2xl mx-auto mb-16">
+        <BlogOgImage
+          slug={post.id}
+          alt={post.title}
+          loading="eager"
+          fetchpriority="high"
+          class="rounded-section border border-border/50 bg-card"
+        />
+      </div>
+
       <div
         class="grid grid-cols-1 lg:grid-cols-12 gap-16 max-w-2xl mx-auto"
       >

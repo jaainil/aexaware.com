@@ -13,6 +13,7 @@ import {
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button-variants";
 import BackgroundGrid from "@/components/home/BackgroundGrid.astro";
+import BlogOgImage from "@/components/blog/BlogOgImage.astro";
 
 const allPosts = await getWordPressPosts();
 
@@ -132,36 +133,46 @@ const siteUrl = Astro.site || "https://aexaware.com";
             </span>
             <a
               href={`/blog/${featuredPost.id}`}
-              class="group block bg-card/60 backdrop-blur-xs rounded-section border border-border/50 p-8 lg:p-14 hover:border-primary/50 hover:shadow-2xl hover:bg-primary/2 transition-all duration-300"
+              class="group grid lg:grid-cols-2 gap-8 lg:gap-12 items-center bg-card/60 backdrop-blur-xs rounded-section border border-border/50 p-6 lg:p-10 hover:border-primary/50 hover:shadow-2xl hover:bg-primary/2 transition-all duration-300"
             >
-              <div class="flex flex-wrap items-center gap-6 mb-6 text-sm text-muted-foreground">
-                <div class="flex items-center gap-2">
-                  <Calendar className="size-4 text-primary" />
-                  {formatDate(featuredPost.date)}
+              <BlogOgImage
+                slug={featuredPost.id}
+                alt=""
+                loading="eager"
+                fetchpriority="high"
+                class="rounded-card border border-border/60"
+                imgClass="transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+              <div>
+                <div class="flex flex-wrap items-center gap-6 mb-5 text-sm text-muted-foreground">
+                  <div class="flex items-center gap-2">
+                    <Calendar className="size-4 text-primary" />
+                    {formatDate(featuredPost.date)}
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <Clock className="size-4 text-primary" />
+                    {featuredPost.minutesRead} min read
+                  </div>
                 </div>
-                <div class="flex items-center gap-2">
-                  <Clock className="size-4 text-primary" />
-                  {featuredPost.minutesRead} min read
-                </div>
-              </div>
-              <h2 class="font-heading text-3xl lg:text-5xl font-bold mb-6 text-foreground leading-tight tracking-tight group-hover:text-primary transition-colors max-w-4xl">
-                {featuredPost.title}
-              </h2>
-              <p class="text-lg text-muted-foreground mb-10 line-clamp-3 leading-relaxed max-w-3xl">
-                {featuredPost.description}
-              </p>
-              <div class="flex items-center gap-3 pt-6 border-t border-border/50">
-                <div class="size-10 rounded-full bg-muted flex items-center justify-center border border-border">
-                  <User className="size-5 text-muted-foreground" />
-                </div>
-                <div>
-                  <p class="text-sm font-medium text-foreground">
-                    {featuredPost.authorName}
-                  </p>
-                  <p class="text-xs text-muted-foreground">Author</p>
-                </div>
-                <div class="ml-auto inline-flex items-center gap-2 text-sm font-bold text-primary">
-                  Read Article <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
+                <h2 class="font-heading text-3xl lg:text-4xl font-bold mb-5 text-foreground leading-tight tracking-tight group-hover:text-primary transition-colors">
+                  {featuredPost.title}
+                </h2>
+                <p class="text-lg text-muted-foreground mb-8 line-clamp-3 leading-relaxed">
+                  {featuredPost.description}
+                </p>
+                <div class="flex items-center gap-3 pt-6 border-t border-border/50">
+                  <div class="size-10 rounded-full bg-muted flex items-center justify-center border border-border">
+                    <User className="size-5 text-muted-foreground" />
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-foreground">
+                      {featuredPost.authorName}
+                    </p>
+                    <p class="text-xs text-muted-foreground">Author</p>
+                  </div>
+                  <div class="ml-auto inline-flex items-center gap-2 text-sm font-bold text-primary">
+                    Read Article <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
+                  </div>
                 </div>
               </div>
             </a>
@@ -175,34 +186,42 @@ const siteUrl = Astro.site || "https://aexaware.com";
           remainingPosts.map((post) => (
             <a
               href={`/blog/${post.id}`}
-              class="group flex flex-col justify-between bg-card/50 backdrop-blur-xs rounded-card-lg border border-border/50 p-8 hover:border-primary/50 hover:shadow-2xl hover:bg-primary/2 transition-all duration-300"
+              class="group flex flex-col justify-between bg-card/50 backdrop-blur-xs rounded-card-lg border border-border/50 overflow-hidden hover:border-primary/50 hover:shadow-2xl hover:bg-primary/2 transition-all duration-300 h-full"
             >
-              <div>
-                <div class="mb-5 flex flex-wrap items-center gap-4 text-xs font-medium text-muted-foreground">
-                  <div class="flex items-center gap-1.5">
-                    <Calendar className="size-3.5 text-primary" />
-                    {formatDate(post.date)}
+              <BlogOgImage
+                slug={post.id}
+                alt=""
+                class="border-b border-border/50"
+                imgClass="transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div class="flex flex-1 flex-col justify-between p-8">
+                <div>
+                  <div class="mb-5 flex flex-wrap items-center gap-4 text-xs font-medium text-muted-foreground">
+                    <div class="flex items-center gap-1.5">
+                      <Calendar className="size-3.5 text-primary" />
+                      {formatDate(post.date)}
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <Clock className="size-3.5 text-primary" />
+                      {post.minutesRead} min read
+                    </div>
                   </div>
-                  <div class="flex items-center gap-1.5">
-                    <Clock className="size-3.5 text-primary" />
-                    {post.minutesRead} min read
-                  </div>
+
+                  <h3 class="font-heading text-2xl font-bold text-foreground mb-3 leading-tight tracking-tight group-hover:text-primary transition-colors">
+                    {post.title}
+                  </h3>
+
+                  <p class="mb-8 text-muted-foreground leading-relaxed line-clamp-3 text-base">
+                    {post.description}
+                  </p>
                 </div>
 
-                <h3 class="font-heading text-2xl font-bold text-foreground mb-3 leading-tight tracking-tight group-hover:text-primary transition-colors">
-                  {post.title}
-                </h3>
-
-                <p class="mb-8 text-muted-foreground leading-relaxed line-clamp-3 text-base">
-                  {post.description}
-                </p>
-              </div>
-
-              <div class="mt-auto pt-5 border-t border-border/40 flex items-center justify-between text-sm">
-                <span class="text-xs font-medium text-muted-foreground">{post.authorName}</span>
-                <span class="flex items-center gap-1.5 font-semibold text-primary group-hover:translate-x-1 transition-transform duration-300">
-                  Read More <ChevronRight className="size-4" />
-                </span>
+                <div class="mt-auto pt-5 border-t border-border/40 flex items-center justify-between text-sm">
+                  <span class="text-xs font-medium text-muted-foreground">{post.authorName}</span>
+                  <span class="flex items-center gap-1.5 font-semibold text-primary group-hover:translate-x-1 transition-transform duration-300">
+                    Read More <ChevronRight className="size-4" />
+                  </span>
+                </div>
               </div>
             </a>
           ))

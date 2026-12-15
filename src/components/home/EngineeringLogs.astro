@@ -1,6 +1,7 @@
 ---
 import { getWordPressPosts } from "@/lib/wordpress";
 import { ArrowRight, BookOpen, Calendar, Clock, User } from "lucide-astro";
+import BlogOgImage from "@/components/blog/BlogOgImage.astro";
 
 // Fetch latest blog posts from Headless WordPress
 const allPosts = await getWordPressPosts();
@@ -59,6 +60,14 @@ const formatDate = (date: Date) => {
             href={`/blog/${post.id}`}
             class="group flex flex-col bg-card/50 backdrop-blur-xs border border-border/50 rounded-card-lg overflow-hidden hover:border-primary/50 hover:shadow-2xl hover:bg-primary/2 transition-all duration-300 h-full"
           >
+            {/* Generated OG Cover Image */}
+            <BlogOgImage
+              slug={post.id}
+              alt=""
+              class="border-b border-border/50"
+              imgClass="transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+
             {/* Content */}
             <div class="flex flex-col grow p-8">
               <div class="flex flex-wrap items-center gap-4 text-xs text-muted-foreground mb-5">
