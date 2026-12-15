@@ -17,12 +17,11 @@ const authorsCollection = defineCollection({
 
 const blogCollection = defineCollection({
     loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
-    schema: ({ image }) => z.object({
+    schema: () => z.object({
         title: z.string(),
         description: z.string(),
         author: z.coerce.string(),
         date: z.string().or(z.date()).transform((val) => new Date(val)),
-        image: image().optional(),
     }),
 });
 

@@ -3,7 +3,6 @@ title: "Why we built S V Engineering a static website"
 description: How we delivered service pages, a project gallery, and direct quote links for S V Engineering without adding a CMS or application server.
 author: jainil-prajapati
 date: 2026-11-28
-image: ../../portfolio/sv-engineering/homepage.webp
 ---
 
 S V Engineering asked for a static website. The job was straightforward: help a buyer check whether the team handles their kind of work, look at past projects, and ask for a quote. None of that required an application server.

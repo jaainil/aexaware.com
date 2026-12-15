@@ -2,7 +2,7 @@
 import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import { Calendar, User, Clock, ChevronRight } from "lucide-astro";
-import { Image } from "astro:assets";
+import { getImagePath } from "astro-takumi";
 import Comments from "@/components/blog/Comments.astro";
 import BlogSidebar from "@/components/blog/BlogSidebar.astro";
 import ReadNext from "@/components/blog/ReadNext.astro";
@@ -58,12 +58,12 @@ const formatDate = (date: Date) => {
 
 // Generate Article JSON-LD
 const siteUrl = Astro.site || "https://aexaware.com";
+const ogImageUrl = getImagePath({ url: Astro.url, site: Astro.site ?? new URL("https://aexaware.com") });
 ---
 
 <Layout
   title={post.data.title}
   description={post.data.description}
-  image={post.data.image?.src ?? "/og-image.png"}
   type="article"
   publishedTime={post.data.date.toISOString()}
   modifiedTime={post.data.date.toISOString()}
@@ -113,9 +113,7 @@ const siteUrl = Astro.site || "https://aexaware.com";
       "@type": "Article",
       headline: post.data.title,
       description: post.data.description,
-      image: post.data.image
-        ? new URL(post.data.image.src, siteUrl).href
-        : new URL("/og-image.png", siteUrl).href,
+      image: ogImageUrl,
       datePublished: post.data.date.toISOString(),
       dateModified: post.data.date.toISOString(),
       author: {
@@ -242,11 +240,11 @@ const siteUrl = Astro.site || "https://aexaware.com";
               </div>
               <span class="font-medium text-foreground">{authorData.name}</span>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2" data-published-date={formatDate(post.data.date)}>
               <Calendar className="size-4" />
               {formatDate(post.data.date)}
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2" data-reading-time={`${minutesRead} min read`}>
               <Clock className="size-4" />
               {minutesRead} min read
             </div>
@@ -256,28 +254,6 @@ const siteUrl = Astro.site || "https://aexaware.com";
     </section>
 
     <div class="container-normal pb-32 lg:pb-24">
-      {/* Cinematic Image */}
-      {
-        post.data.image && (
-          <div class="max-w-2xl mx-auto mb-20">
-            <div class="aspect-video relative rounded-section overflow-hidden shadow-2xl border border-border/50">
-              <Image
-                src={post.data.image}
-                alt={post.data.title}
-                class="w-full h-full object-cover"
-                width={1400}
-                height={800}
-                format="webp"
-                quality={90}
-                loading="eager"
-                layout="none"
-              />
-              <div class="absolute inset-0 bg-linear-to-t from-background/20 via-transparent to-transparent opacity-40 pointer-events-none" />
-            </div>
-          </div>
-        )
-      }
-
       <div
         class="grid grid-cols-1 lg:grid-cols-12 gap-16 max-w-2xl mx-auto"
       >

@@ -9,8 +9,10 @@ import ProcessSteps from '@/components/home/ProcessSteps.astro';
 import DeliveryStandards from '@/components/home/DeliveryStandards.astro';
 import EngineeringLogs from '@/components/home/EngineeringLogs.astro';
 import CTA from '@/components/home/CTA.astro';
+import { getImagePath } from 'astro-takumi';
 
 const siteUrl = "https://aexaware.com";
+const ogImageUrl = getImagePath({ url: Astro.url, site: Astro.site ?? new URL(siteUrl) });
 const todayDate = new Date().toISOString().slice(0, 10);
 
 // Homepage FAQ for GEO optimization (AI citation readiness)
@@ -57,7 +59,7 @@ const homeFAQ = [
         "about": { "@type": "Organization", "@id": `${siteUrl}/#organization` },
         "primaryImageOfPage": {
           "@type": "ImageObject",
-          "url": `${siteUrl}/og-image.png`,
+          "url": ogImageUrl,
         },
         "datePublished": "2024-01-01",
         "dateModified": todayDate,
@@ -73,7 +75,7 @@ const homeFAQ = [
         "name": "Aexaware Infotech",
         "legalName": "Aexaware Infotech",
         "alternateName": ["Aexaware", "Aexaware Infotech", "Aexaware Infotech Pvt Ltd", "aexaware.com"],
-        "image": `${siteUrl}/og-image.png`,
+        "image": ogImageUrl,
         "url": siteUrl,
         "telephone": "+918140734392",
         "email": "info@aexaware.com",

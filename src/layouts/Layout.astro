@@ -5,6 +5,7 @@ import Footer from '@/components/global/Footer.astro';
 import BackToTop from '@/components/global/BackToTop.astro';
 import { Schema } from 'astro-seo-schema';
 import { SEO } from "astro-seo";
+import { getImagePath } from "astro-takumi";
 
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/space-grotesk";
@@ -12,7 +13,6 @@ import "@fontsource-variable/space-grotesk";
 interface Props {
   title: string;
   description?: string;
-  image?: string;
   type?: 'website' | 'article';
   publishedTime?: string;
   modifiedTime?: string;
@@ -25,7 +25,6 @@ interface Props {
 const { 
   title, 
   description,
-  image,
   type = "website",
   publishedTime,
   modifiedTime,
@@ -38,10 +37,10 @@ const {
 const currentPath = Astro.url.pathname;
 const siteUrl = Astro.site ? Astro.site.href : 'https://aexaware.com';
 const canonicalURL = new URL(currentPath, siteUrl).href;
-
-const imageUrl = image 
-  ? (image.startsWith('http') ? image : new URL(image, siteUrl).href)
-  : new URL('/og-image.png', siteUrl).href;
+const openGraphImageUrl = getImagePath({
+  url: Astro.url,
+  site: Astro.site ?? new URL(siteUrl),
+});
 
 const siteName = "Aexaware Infotech";
 const twitterHandle = "@aexaware";
@@ -64,7 +63,7 @@ const twitterHandle = "@aexaware";
         basic: {
           title: title,
           type: type,
-          image: imageUrl,
+          image: openGraphImageUrl,
           url: canonicalURL,
         },
         optional: {
@@ -82,12 +81,12 @@ const twitterHandle = "@aexaware";
         }),
       }}
       twitter={{
-        card: image ? "summary_large_image" : "summary",
+        card: "summary_large_image",
         site: twitterHandle,
         creator: twitterHandle,
         title: title,
         ...(description && { description }),
-        ...(image && { image: imageUrl }),
+        image: openGraphImageUrl,
       }}
       canonical={canonicalURL}
       extend={{

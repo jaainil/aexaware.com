@@ -27,7 +27,6 @@ export default defineConfig({
         description: fields.text({ label: "Description", multiline: true, validation: { isRequired: true } }),
         author: fields.relationship({ label: "Author", collection: "authors", displayField: "name", validation: { isRequired: true } }),
         date: fields.date({ label: "Date", validation: { isRequired: true } }),
-        image: fields.image({ label: "Cover Image" }),
         body: fields.mdx({ label: "Content", validation: { isRequired: true } }),
       },
     }),

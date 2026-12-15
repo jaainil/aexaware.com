@@ -36,7 +36,6 @@ const imageUrl = post.data.image ? new URL(post.data.image.src, siteUrl).href : 
 <Layout
   title={`${post.data.title} – Case Study | Aexaware Infotech`}
   description={post.data.description}
-  image={post.data.image?.src}
   tags={post.data.technologies}
 >
   <Fragment slot="head">
