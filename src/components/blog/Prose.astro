@@ -51,7 +51,9 @@ const sizeClasses = {
     "prose-code:bg-muted prose-code:text-primary prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-[0.875em]",
     "prose-code:before:content-none prose-code:after:content-none prose-code:wrap-break-word",
     // Pre (code blocks)
-    "prose-pre:bg-(--shiki-dark-bg) prose-pre:border prose-pre:border-border/50",
+    "prose-pre:bg-[#0B1021] prose-pre:text-slate-100 prose-pre:border prose-pre:border-border/50 prose-pre:rounded-card",
+    // Gutenberg figure blocks
+    "[&_figure.wp-block-table]:my-8 [&_figure.wp-block-image]:my-8 [&_figure.wp-block-image_img]:mx-auto",
     // Tables - styled via scoped CSS below to enable scroll wrapper
     "prose-th:font-heading prose-th:font-semibold prose-th:text-foreground prose-th:tracking-tight prose-th:bg-secondary/30",
     "prose-th:border prose-th:border-border prose-th:px-4 prose-th:py-3",

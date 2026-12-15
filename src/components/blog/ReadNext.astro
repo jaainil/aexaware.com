@@ -1,5 +1,5 @@
 ---
-import { getCollection } from "astro:content";
+import { getWordPressPosts } from "@/lib/wordpress";
 import { ArrowRight, Sparkles } from "lucide-astro";
 
 interface Props {
@@ -8,11 +8,7 @@ interface Props {
 
 const { currentSlug } = Astro.props;
 
-// Get all posts sorted by date
-const allPosts = await getCollection("blog");
-const sortedPosts = allPosts.sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const sortedPosts = await getWordPressPosts();
 
 // Get the next most recent post (excluding current)
 const nextPost = sortedPosts.find((post) => post.id !== currentSlug);
@@ -32,10 +28,10 @@ const nextPost = sortedPosts.find((post) => post.id !== currentSlug);
         <div class="bg-card/60 rounded-section p-8 md:p-10 border border-border/50 hover:border-primary/50 hover:shadow-2xl transition-all duration-300">
           <div class="space-y-4">
             <h3 class="font-heading text-2xl md:text-3xl font-bold text-foreground group-hover:text-primary transition-colors leading-tight tracking-tight">
-              {nextPost.data.title}
+              {nextPost.title}
             </h3>
             <p class="text-muted-foreground line-clamp-2 text-lg leading-relaxed">
-              {nextPost.data.description}
+              {nextPost.description}
             </p>
             <div class="flex items-center text-primary font-bold text-sm uppercase tracking-wide pt-2">
               Read Now{" "}

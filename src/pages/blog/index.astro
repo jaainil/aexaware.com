@@ -1,7 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { Schema } from "astro-seo-schema";
-import { getCollection } from "astro:content";
+import { getWordPressPosts } from "@/lib/wordpress";
 import {
   ArrowRight,
   Calendar,
@@ -14,9 +14,7 @@ import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button-variants";
 import BackgroundGrid from "@/components/home/BackgroundGrid.astro";
 
-const allPosts = (await getCollection("blog")).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const allPosts = await getWordPressPosts();
 
 // Featured Post: Simply use the most recent (newest) post
 const featuredPost = allPosts[0];
@@ -30,11 +28,6 @@ const formatDate = (date: Date) => {
     month: "long",
     day: "numeric",
   });
-};
-
-const getMinutesRead = (body?: string) => {
-  const words = body?.trim().split(/\s+/).length ?? 0;
-  return Math.max(1, Math.ceil(words / 250));
 };
 
 const siteUrl = Astro.site || "https://aexaware.com";
@@ -60,12 +53,12 @@ const siteUrl = Astro.site || "https://aexaware.com";
         },
         blogPost: allPosts.slice(0, 10).map((post) => ({
           "@type": "BlogPosting",
-          headline: post.data.title,
-          description: post.data.description,
-          datePublished: post.data.date.toISOString(),
+          headline: post.title,
+          description: post.description,
+          datePublished: post.date.toISOString(),
           author: {
             "@type": "Person",
-            name: post.data.author,
+            name: post.authorName,
           },
           url: new URL(`/blog/${post.id}`, siteUrl).href,
         })),
@@ -144,18 +137,18 @@ const siteUrl = Astro.site || "https://aexaware.com";
               <div class="flex flex-wrap items-center gap-6 mb-6 text-sm text-muted-foreground">
                 <div class="flex items-center gap-2">
                   <Calendar className="size-4 text-primary" />
-                  {formatDate(featuredPost.data.date)}
+                  {formatDate(featuredPost.date)}
                 </div>
                 <div class="flex items-center gap-2">
                   <Clock className="size-4 text-primary" />
-                  {getMinutesRead(featuredPost.body)} min read
+                  {featuredPost.minutesRead} min read
                 </div>
               </div>
               <h2 class="font-heading text-3xl lg:text-5xl font-bold mb-6 text-foreground leading-tight tracking-tight group-hover:text-primary transition-colors max-w-4xl">
-                {featuredPost.data.title}
+                {featuredPost.title}
               </h2>
               <p class="text-lg text-muted-foreground mb-10 line-clamp-3 leading-relaxed max-w-3xl">
-                {featuredPost.data.description}
+                {featuredPost.description}
               </p>
               <div class="flex items-center gap-3 pt-6 border-t border-border/50">
                 <div class="size-10 rounded-full bg-muted flex items-center justify-center border border-border">
@@ -163,7 +156,7 @@ const siteUrl = Astro.site || "https://aexaware.com";
                 </div>
                 <div>
                   <p class="text-sm font-medium text-foreground">
-                    {featuredPost.data.author}
+                    {featuredPost.authorName}
                   </p>
                   <p class="text-xs text-muted-foreground">Author</p>
                 </div>
@@ -188,25 +181,25 @@ const siteUrl = Astro.site || "https://aexaware.com";
                 <div class="mb-5 flex flex-wrap items-center gap-4 text-xs font-medium text-muted-foreground">
                   <div class="flex items-center gap-1.5">
                     <Calendar className="size-3.5 text-primary" />
-                    {formatDate(post.data.date)}
+                    {formatDate(post.date)}
                   </div>
                   <div class="flex items-center gap-1.5">
                     <Clock className="size-3.5 text-primary" />
-                    {getMinutesRead(post.body)} min read
+                    {post.minutesRead} min read
                   </div>
                 </div>
 
                 <h3 class="font-heading text-2xl font-bold text-foreground mb-3 leading-tight tracking-tight group-hover:text-primary transition-colors">
-                  {post.data.title}
+                  {post.title}
                 </h3>
 
                 <p class="mb-8 text-muted-foreground leading-relaxed line-clamp-3 text-base">
-                  {post.data.description}
+                  {post.description}
                 </p>
               </div>
 
               <div class="mt-auto pt-5 border-t border-border/40 flex items-center justify-between text-sm">
-                <span class="text-xs font-medium text-muted-foreground">{post.data.author}</span>
+                <span class="text-xs font-medium text-muted-foreground">{post.authorName}</span>
                 <span class="flex items-center gap-1.5 font-semibold text-primary group-hover:translate-x-1 transition-transform duration-300">
                   Read More <ChevronRight className="size-4" />
                 </span>

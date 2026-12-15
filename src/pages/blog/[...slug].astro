@@ -1,8 +1,9 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import { Calendar, User, Clock, ChevronRight } from "lucide-astro";
 import { getImagePath } from "astro-takumi";
+import { getWordPressPosts } from "@/lib/wordpress";
 import Comments from "@/components/blog/Comments.astro";
 import BlogSidebar from "@/components/blog/BlogSidebar.astro";
 import ReadNext from "@/components/blog/ReadNext.astro";
@@ -14,7 +15,7 @@ import MobileBlogDock from "@/components/blog/MobileBlogDock.astro";
 import AuthorBio from "@/components/blog/AuthorBio.astro";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
+  const posts = await getWordPressPosts();
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
@@ -22,15 +23,11 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content, headings } = await render(post);
+const { headings, wordCount, minutesRead } = post;
 
-// Astro 7's default Markdown processor skips remark plugins, so compute reading time from the raw body.
-const wordCount = post.body?.trim().split(/\s+/).length ?? 0;
-const minutesRead = Math.max(1, Math.ceil(wordCount / 250));
-
-// Resolve author data from slug
+// Resolve author data from slug (enriches WordPress author with local bio/social links when present)
 const authors = await getCollection("authors");
-const authorSlug = post.data.author;
+const authorSlug = post.author;
 const authorEntry = authors.find((a) => a.id === authorSlug);
 const authorData = authorEntry
   ? {
@@ -43,7 +40,9 @@ const authorData = authorEntry
       linkedin: authorEntry.data.linkedin?.toString(),
     }
   : {
-      name: authorSlug.split("-").map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(" "),
+      name:
+        post.authorName ||
+        authorSlug.split("-").map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(" "),
       title: "Software Engineer",
     };
 
@@ -62,11 +61,11 @@ const ogImageUrl = getImagePath({ url: Astro.url, site: Astro.site ?? new URL("h
 ---
 
 <Layout
-  title={post.data.title}
-  description={post.data.description}
+  title={post.title}
+  description={post.description}
   type="article"
-  publishedTime={post.data.date.toISOString()}
-  modifiedTime={post.data.date.toISOString()}
+  publishedTime={post.date.toISOString()}
+  modifiedTime={post.modifiedDate.toISOString()}
   author={authorData.name}
 >
   {/* Person Schema for Author with credentials */}
@@ -87,35 +86,17 @@ const ogImageUrl = getImagePath({ url: Astro.url, site: Astro.site ?? new URL("h
       }
     }}
   />
-  {/* FAQPage Schema - Only if FAQ exists */}
-  {post.data.faq && post.data.faq.length > 0 && (
-    <Schema
-      slot="head"
-      item={{
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: post.data.faq.map(faq => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer
-          }
-        }))
-      }}
-    />
-  )}
   {/* Complete Article Schema with GEO-optimized fields */}
   <Schema
     slot="head"
     item={{
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: post.data.title,
-      description: post.data.description,
+      headline: post.title,
+      description: post.description,
       image: ogImageUrl,
-      datePublished: post.data.date.toISOString(),
-      dateModified: post.data.date.toISOString(),
+      datePublished: post.date.toISOString(),
+      dateModified: post.modifiedDate.toISOString(),
       author: {
         "@type": "Person",
         name: authorData.name,
@@ -184,7 +165,7 @@ const ogImageUrl = getImagePath({ url: Astro.url, site: Astro.site ?? new URL("h
         {
           "@type": "ListItem",
           position: 3,
-          name: post.data.title,
+          name: post.title,
         },
       ],
     }}
@@ -217,14 +198,14 @@ const ogImageUrl = getImagePath({ url: Astro.url, site: Astro.site ?? new URL("h
           <h1
             class="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tighter leading-[1.1] text-foreground mb-8"
           >
-            {post.data.title}
+            {post.title}
           </h1>
 
           {/* Description */}
           {
-            post.data.description && (
+            post.description && (
               <p data-description class="text-xl text-muted-foreground mt-4 mb-8 max-w-2xl mx-auto leading-relaxed">
-                {post.data.description}
+                {post.description}
               </p>
             )
           }
@@ -240,9 +221,9 @@ const ogImageUrl = getImagePath({ url: Astro.url, site: Astro.site ?? new URL("h
               </div>
               <span class="font-medium text-foreground">{authorData.name}</span>
             </div>
-            <div class="flex items-center gap-2" data-published-date={formatDate(post.data.date)}>
+            <div class="flex items-center gap-2" data-published-date={formatDate(post.date)}>
               <Calendar className="size-4" />
-              {formatDate(post.data.date)}
+              {formatDate(post.date)}
             </div>
             <div class="flex items-center gap-2" data-reading-time={`${minutesRead} min read`}>
               <Clock className="size-4" />
@@ -263,7 +244,7 @@ const ogImageUrl = getImagePath({ url: Astro.url, site: Astro.site ?? new URL("h
             size="xl"
             class="[&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-inherit"
           >
-            <Content />
+            <Fragment set:html={post.contentHtml} />
           </Prose>
 
           <ReadNext currentSlug={post.id} />
@@ -278,7 +259,7 @@ const ogImageUrl = getImagePath({ url: Astro.url, site: Astro.site ?? new URL("h
           <BlogSidebar
             headings={headings}
             url={Astro.url.href}
-            title={post.data.title}
+            title={post.title}
           />
         </div>
       </div>
@@ -298,6 +279,6 @@ const ogImageUrl = getImagePath({ url: Astro.url, site: Astro.site ?? new URL("h
   <MobileBlogDock
     headings={headings}
     url={Astro.url.href}
-    title={post.data.title}
+    title={post.title}
   />
 </Layout>

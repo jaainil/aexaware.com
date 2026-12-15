@@ -1,14 +1,10 @@
 ---
-import { getCollection } from "astro:content";
+import { getWordPressPosts } from "@/lib/wordpress";
 import { ArrowRight, BookOpen, Calendar, Clock, User } from "lucide-astro";
 
-// Fetch all blog posts
-const allPosts = await getCollection("blog");
-
-// Sort by date (newest first) and take the top 3
-const latestPosts = allPosts
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+// Fetch latest blog posts from Headless WordPress
+const allPosts = await getWordPressPosts();
+const latestPosts = allPosts.slice(0, 3);
 
 // Function to format date
 const formatDate = (date: Date) => {
@@ -17,11 +13,6 @@ const formatDate = (date: Date) => {
     day: "numeric",
     year: "numeric",
   }).format(date);
-};
-
-const getMinutesRead = (body?: string) => {
-  const words = body?.trim().split(/\s+/).length ?? 0;
-  return Math.max(1, Math.ceil(words / 250));
 };
 ---
 
@@ -73,28 +64,28 @@ const getMinutesRead = (body?: string) => {
               <div class="flex flex-wrap items-center gap-4 text-xs text-muted-foreground mb-5">
                 <div class="flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-primary" />
-                  <time datetime={post.data.date.toString()}>
-                    {formatDate(post.data.date)}
+                  <time datetime={post.date.toString()}>
+                    {formatDate(post.date)}
                   </time>
                 </div>
                 <div class="flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-primary" />
-                  {getMinutesRead(post.body)} min read
+                  {post.minutesRead} min read
                 </div>
               </div>
 
               <h3 class="font-heading text-xl font-bold text-foreground mb-3 line-clamp-2 tracking-tight group-hover:text-primary transition-colors">
-                {post.data.title}
+                {post.title}
               </h3>
 
               <p class="text-muted-foreground text-sm leading-relaxed mb-6 line-clamp-3 grow">
-                {post.data.description}
+                {post.description}
               </p>
 
               <div class="flex items-center justify-between mt-auto pt-4 border-t border-border/40">
                 <div class="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                   <User className="w-3.5 h-3.5" />
-                  {post.data.author}
+                  {post.authorName}
                 </div>
                 <span class="text-sm font-semibold text-primary flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                   Read <ArrowRight className="w-3.5 h-3.5" />
