@@ -9,7 +9,7 @@ import ProcessSteps from '@/components/home/ProcessSteps.astro';
 import DeliveryStandards from '@/components/home/DeliveryStandards.astro';
 import EngineeringLogs from '@/components/home/EngineeringLogs.astro';
 import CTA from '@/components/home/CTA.astro';
-import { getImagePath } from 'astro-takumi';
+import { getImagePath } from '@/lib/og/imagePath';
 
 const siteUrl = "https://aexaware.com";
 const ogImageUrl = getImagePath({ url: Astro.url, site: Astro.site ?? new URL(siteUrl) });
