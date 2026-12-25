@@ -179,7 +179,10 @@ const homeFAQ = [
   <ProcessSteps />
   <FeaturedWorks />
   <DeliveryStandards />
-  <EngineeringLogs />
+  {/* Fetched live after load; the fallback is the build-time list, kept for crawlers */}
+  <EngineeringLogs server:defer>
+    <EngineeringLogs slot="fallback" />
+  </EngineeringLogs>
 
   <!-- FAQ Section - Matches FAQPage schema for SEO/GEO optimization -->
   <section class="section-padding bg-secondary/5 border-t border-border/40">

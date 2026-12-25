@@ -181,7 +181,12 @@ function normalizePost(raw: RawWpPost): WordPressPost {
   };
 }
 
+// Pages are rendered on request, so a warm server must not hold posts forever.
+const POSTS_TTL_MS = 60_000;
+const FETCH_TIMEOUT_MS = 15_000;
+
 let cachedPostsPromise: Promise<WordPressPost[]> | null = null;
+let cachedAt = 0;
 
 async function fetchAllWordPressPosts(): Promise<WordPressPost[]> {
   const allRaw: RawWpPost[] = [];
@@ -195,6 +200,7 @@ async function fetchAllWordPressPosts(): Promise<WordPressPost[]> {
         "User-Agent": USER_AGENT,
         Accept: "application/json",
       },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
 
     if (!res.ok) {
@@ -218,11 +224,16 @@ async function fetchAllWordPressPosts(): Promise<WordPressPost[]> {
 }
 
 export function getWordPressPosts(): Promise<WordPressPost[]> {
-  if (!cachedPostsPromise) {
+  if (!cachedPostsPromise || Date.now() - cachedAt > POSTS_TTL_MS) {
+    cachedAt = Date.now();
     cachedPostsPromise = fetchAllWordPressPosts().catch((err) => {
       cachedPostsPromise = null;
       throw err;
     });
   }
   return cachedPostsPromise;
+}
+
+export async function getWordPressPost(slug: string | undefined): Promise<WordPressPost | undefined> {
+  return (await getWordPressPosts()).find((post) => post.id === slug);
 }

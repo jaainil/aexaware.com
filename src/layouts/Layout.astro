@@ -34,11 +34,14 @@ const {
   noIndex = false
 } = Astro.props;
 
-const currentPath = Astro.url.pathname;
+// On-demand pages see the URL as requested; match the trailing slash static pages get
+const pageUrl = new URL(Astro.url);
+if (!Astro.isPrerendered && !pageUrl.pathname.endsWith("/")) pageUrl.pathname += "/";
+const currentPath = pageUrl.pathname;
 const siteUrl = Astro.site ? Astro.site.href : 'https://aexaware.com';
 const canonicalURL = new URL(currentPath, siteUrl).href;
 const openGraphImageUrl = getImagePath({
-  url: Astro.url,
+  url: pageUrl,
   site: Astro.site ?? new URL(siteUrl),
 });
 

@@ -5,6 +5,7 @@ import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
+import vercel from "@astrojs/vercel";
 
 // Integrations
 import astroTakumi from "astro-takumi";
@@ -401,6 +402,8 @@ React, Next.js, Astro, Node.js, Python, PHP, Laravel, TypeScript, Tailwind CSS, 
     }),
 
     sitemap({
+      // Posts are rendered on request, so they live in their own on-demand sitemap
+      customSitemaps: ["https://aexaware.com/sitemap-blog.xml"],
       changefreq: "weekly",
       priority: 0.7,
       lastmod: new Date(),
@@ -696,7 +699,15 @@ React, Next.js, Astro, Node.js, Python, PHP, Laravel, TypeScript, Tailwind CSS, 
 
   ],
 
+  // Pages are static by default. Blog routes opt out with `prerender = false`: Vercel
+  // caches them and re-renders in the background, so WordPress edits go live by themselves.
   output: "static",
+  adapter: vercel({
+    isr: {
+      expiration: 300, // seconds
+      exposeErrBody: true, // keep our own 404 page for unknown posts
+    },
+  }),
 
   devToolbar: {
     placement: "bottom-right",
@@ -723,6 +734,10 @@ React, Next.js, Astro, Node.js, Python, PHP, Laravel, TypeScript, Tailwind CSS, 
   // Developer Experience
   vite: {
     plugins: [tailwindcss()],
+    ssr: {
+      // Native module: must be loaded from node_modules, not bundled
+      external: ["@takumi-rs/core"],
+    },
     build: {
       // beneficial for large react/mermaid chunks
       chunkSizeWarningLimit: 1000,

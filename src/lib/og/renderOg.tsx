@@ -675,6 +675,28 @@ function EditorialOgCard(meta: ExtractedPageMeta): ReactNode {
   );
 }
 
+export interface BlogOgInput {
+  title: string;
+  description: string;
+  author: string;
+  publishedDate: string;
+  readingTime: string;
+}
+
+/** Blog post card built straight from post data, for images rendered on request. */
+export function renderBlogPostOg(post: BlogOgInput): ReactNode {
+  return EditorialOgCard({
+    ...post,
+    kind: "blog-post",
+    badge: "ENGINEERING LOG",
+    title: normalizeText(post.title),
+    accentPhrase: null,
+    description: truncateText(post.description, 140),
+    tags: [],
+    routeLabel: "aexaware.com/blog",
+  });
+}
+
 export async function renderAexawareOg(input: RenderFunctionInput): Promise<ReactNode> {
   const meta = extractPageMeta(input);
   if (meta.kind === "home") {

@@ -2,6 +2,9 @@ import type { MiddlewareHandler } from "astro";
 import { convertHtmlToMarkdown, estimateTokenCount } from "./lib/html-to-markdown";
 
 export const onRequest: MiddlewareHandler = async (context, next) => {
+  // On-demand pages share one cached copy per URL on Vercel, so they must not vary by Accept
+  if (!context.isPrerendered) return next();
+
   const accept = context.request.headers.get("accept") || "";
 
   if (accept.toLowerCase().includes("text/markdown")) {

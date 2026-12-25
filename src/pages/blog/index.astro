@@ -15,6 +15,9 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import BackgroundGrid from "@/components/home/BackgroundGrid.astro";
 import BlogOgImage from "@/components/blog/BlogOgImage.astro";
 
+// Rendered on request and cached by Vercel, so new posts appear without a redeploy
+export const prerender = false;
+
 const allPosts = await getWordPressPosts();
 
 // Featured Post: Simply use the most recent (newest) post

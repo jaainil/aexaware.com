@@ -2,6 +2,8 @@ import rss from '@astrojs/rss';
 import { getWordPressPosts } from '@/lib/wordpress';
 import type { APIContext } from 'astro';
 
+export const prerender = false;
+
 export async function GET(context: APIContext) {
     const sortedPosts = await getWordPressPosts();
 
